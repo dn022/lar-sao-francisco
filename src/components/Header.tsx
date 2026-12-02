@@ -8,6 +8,7 @@ const NAV: NavItem[] = [
   { id: "servicos", label: "Serviços" },
   { id: "estrutura", label: "Estrutura" },
   { id: "atividades", label: "Atividades" },
+  { id: "unidades", label: "Unidades" },
   { id: "contato", label: "Contato" },
 ];
 
@@ -64,14 +65,14 @@ export default function Header() {
         </div>
 
         {menuOpen && (
-          <div className="mobile-nav" style={{ background: "var(--cream)", borderTop: "1px solid rgba(38,56,44,0.08)", padding: "1rem 1.5rem", display: "flex", flexDirection: "column", gap: "0.9rem" }}>
+          <nav aria-label="Menu principal" className="mobile-nav" style={{ background: "var(--cream)", borderTop: "1px solid rgba(38,56,44,0.08)", padding: "1rem 1.5rem", flexDirection: "column", gap: "0.9rem" }}>
             {NAV.map((n) => (
               <Link key={n.id} to={`/#${n.id}`} onClick={() => setMenuOpen(false)} className="nav-link">{n.label}</Link>
             ))}
             <a href="tel:+554832456011" className="btn btn-primary" style={{ justifyContent: "center" }}>
               <Phone size={16} /> (48) 3245-6011
             </a>
-          </div>
+          </nav>
         )}
 
       </header>

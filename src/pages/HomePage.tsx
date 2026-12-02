@@ -5,10 +5,11 @@ import {
   Bed, DoorOpen, Building2, Trees, ChevronRight, Clock, LucideIcon,
 } from "lucide-react";
 
+import { informado, unidades } from "../data/unidades";
+import UnidadesSection from "../components/UnidadesSection";
 import { Link } from "react-router-dom";
 
 type ServiceGroup = { title: string; icon: LucideIcon; items: string[] };
-type Unit = { name: string; note: string };
 type StructureItem = { icon: LucideIcon; label: string };
 type Activity = { icon: LucideIcon; label: string };
 
@@ -56,12 +57,6 @@ const SERVICE_GROUPS: ServiceGroup[] = [
       "Ceia de Natal e festas de fim de ano",
     ],
   },
-];
-
-const UNITS: Unit[] = [
-  { name: "São Francisco de Assis", note: "Unidade principal" },
-  { name: "Residencial Santa Clara", note: "Unidade 2" },
-  { name: "Residencial Clara & Francisco", note: "Unidade 3" },
 ];
 
 const STRUCTURE: StructureItem[] = [
@@ -145,7 +140,7 @@ export default function HomePage() {
           </div>
 
           <div style={{ display: "flex", gap: "2.2rem", marginTop: "2.8rem", flexWrap: "wrap" }}>
-            {[["30", "anos de história"], ["3", "unidades residenciais"], ["24h", "enfermagem"]].map(([n, l]) => (
+            {[["30", "anos de história"], [String(unidades.length), "unidades residenciais"], ["24h", "enfermagem"]].map(([n, l]) => (
               <div key={l}>
                 <div className="display" style={{ fontSize: "1.8rem", color: "var(--forest)", fontWeight: 600 }}>{n}</div>
                 <div style={{ fontSize: "0.82rem", color: "var(--ink-soft)" }}>{l}</div>
@@ -248,10 +243,10 @@ export default function HomePage() {
           </div>
 
           <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap", marginBottom: "3rem" }}>
-            {UNITS.map((u) => (
-              <div key={u.name} style={{ background: "var(--cream)", border: "1px solid rgba(38,56,44,0.1)", borderRadius: 14, padding: "1rem 1.5rem", minWidth: 220 }}>
-                <p style={{ fontSize: "0.7rem", color: "var(--gold)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "0.3rem" }}>{u.note}</p>
-                <p className="display" style={{ color: "var(--forest)", fontWeight: 600, fontSize: "1.05rem" }}>{u.name}</p>
+            {unidades.map((u, index) => (
+              <div key={u.slug} style={{ background: "var(--cream)", border: "1px solid rgba(38,56,44,0.1)", borderRadius: 14, padding: "1rem 1.5rem", minWidth: 220 }}>
+                <p style={{ fontSize: "0.7rem", color: "var(--gold)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "0.3rem" }}>{index === 0 ? "Unidade principal" : `Unidade ${index + 1}`}</p>
+                <p className="display" style={{ color: "var(--forest)", fontWeight: 600, fontSize: "1.05rem" }}>{informado(u.nomeCurto) ? u.nomeCurto : u.nome}</p>
               </div>
             ))}
           </div>
@@ -302,6 +297,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <UnidadesSection />
 
       <WaveDivider color="var(--forest)" />
 
