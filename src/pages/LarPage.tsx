@@ -20,7 +20,7 @@ export default function LarPage({ abrirEscolha }: { abrirEscolha: AbrirEscolha }
         <div>
           <Link className="unit-back" to="/#lares">Voltar para nossos lares</Link>
           <h1>{lar.nome}</h1>
-          <button type="button" className="btn btn-primary" onClick={(event) => abrirEscolha({ trigger: event.currentTarget, slug })}>
+          <button type="button" aria-haspopup={unidadeUnica ? undefined : "dialog"} className="btn btn-primary" onClick={(event) => abrirEscolha({ trigger: event.currentTarget, larSlug: lar.slug })}>
             Entrar em contato
           </button>
         </div>

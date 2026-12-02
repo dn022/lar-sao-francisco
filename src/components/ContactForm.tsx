@@ -1,12 +1,14 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ChevronRight } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
-import { getLarBySlug } from "../data/lares";
+import { destinoDoFormulario } from "../contato";
+import { nomeDaUnidade } from "../data/lares";
 import type { AbrirEscolha } from "./UnidadeDialog";
 
 export default function ContactForm({ abrirEscolha }: { abrirEscolha: AbrirEscolha }) {
   const [params] = useSearchParams();
-  const unidade = getLarBySlug(params.get("unidade"));
+  const destino = destinoDoFormulario(params);
+  const nomeUnidade = destino && nomeDaUnidade(destino.lar, destino.unidade);
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
@@ -17,10 +19,10 @@ export default function ContactForm({ abrirEscolha }: { abrirEscolha: AbrirEscol
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!unidade) return;
+    if (!destino) return;
     const data = new FormData(event.currentTarget);
     const body = [
-      `Unidade: ${unidade.nome}`, `Nome: ${data.get("nome")}`,
+      `Lar: ${destino.lar.nome}`, `Unidade: ${nomeUnidade}`, `Nome: ${data.get("nome")}`,
       `Telefone: ${data.get("telefone")}`, `E-mail: ${data.get("email")}`, "", data.get("mensagem"),
     ].join("\n");
     window.location.href = "mailto:contato@larsaofranciscodeassis.com.br?subject=Contato%20pelo%20site&body=" + encodeURIComponent(body);
@@ -31,9 +33,9 @@ export default function ContactForm({ abrirEscolha }: { abrirEscolha: AbrirEscol
     <form onSubmit={handleSubmit} style={{ background: "var(--cream)", borderRadius: 20, padding: "2rem", color: "var(--ink)" }}>
       <div className="field unit-field">
         <label htmlFor="unidade">Unidade</label>
-        <input id="unidade" name="unidade" readOnly value={unidade?.nome ?? ""} placeholder="Escolha a unidade" />
-        <button className="unit-back" type="button" onClick={(event) => abrirEscolha({ trigger: event.currentTarget, slug: unidade?.slug })}>
-          {unidade ? "Alterar unidade" : "Escolher unidade"}
+        <input id="unidade" name="unidade" readOnly value={destino ? `${destino.lar.nome} — ${nomeUnidade}` : ""} placeholder="Escolha a unidade" />
+        <button className="unit-back" type="button" aria-haspopup="dialog" onClick={(event) => abrirEscolha({ trigger: event.currentTarget, preSelecionada: destino })}>
+          {destino ? "Alterar unidade" : "Escolher unidade"}
         </button>
       </div>
       <div className="field" style={{ marginBottom: "1rem" }}>
@@ -54,10 +56,10 @@ export default function ContactForm({ abrirEscolha }: { abrirEscolha: AbrirEscol
         <label htmlFor="mensagem">Sua mensagem</label>
         <textarea id="mensagem" name="mensagem" rows={4} required placeholder="Conte um pouco sobre o que você precisa" />
       </div>
-      {unidade ? <button type="submit" className="btn btn-primary" style={{ width: "100%", justifyContent: "center" }}>
+      {destino ? <button type="submit" className="btn btn-primary" style={{ width: "100%", justifyContent: "center" }}>
         Enviar mensagem <ChevronRight size={16} />
       </button> : (
-        <button type="button" className="btn btn-primary" style={{ width: "100%", justifyContent: "center" }}
+        <button type="button" aria-haspopup="dialog" className="btn btn-primary" style={{ width: "100%", justifyContent: "center" }}
           onClick={(event) => abrirEscolha({ trigger: event.currentTarget })}>
           Escolha a unidade para continuar <ChevronRight size={16} />
         </button>

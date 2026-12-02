@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { contatoDaUnidade, unidadeAnchor } from "../contato";
 import { MapPin, Phone } from "lucide-react";
 import { informado, nomeDaUnidade, PENDENTE, type Lar, type Unidade } from "../data/lares";
 import UnitPhoto from "./UnitPhoto";
@@ -5,14 +7,9 @@ import UnitPhoto from "./UnitPhoto";
 type Props = {
   lar: Lar;
   unidade: Unidade;
-  children?: React.ReactNode;
 };
 
-export function unidadeAnchor(id: string): string {
-  return `unidade-${id}`;
-}
-
-export default function UnidadeContato({ lar, unidade, children }: Props) {
+export default function UnidadeContato({ lar, unidade }: Props) {
   const nome = nomeDaUnidade(lar, unidade);
   const foto = unidade.fotos.find(({ src }) => informado(src));
   const telefone = unidade.telefone.replace(/[^+\d]/g, "");
@@ -44,7 +41,7 @@ export default function UnidadeContato({ lar, unidade, children }: Props) {
             <Phone size={18} /> Abrir WhatsApp
           </a>
         )}
-        {children}
+        <Link className="btn btn-primary" to={contatoDaUnidade({ lar, unidade })}>Usar o formulário</Link>
       </div>
     </article>
   );

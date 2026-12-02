@@ -1,11 +1,11 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { X } from "lucide-react";
-import { getLarBySlug, lares, type Lar } from "../data/lares";
+import { getLarBySlug, informado, lares, nomeDaUnidade, PENDENTE, type UnidadeDoLar } from "../data/lares";
 
 export type Escolha = {
   trigger: HTMLButtonElement;
-  slug?: string;
-  whatsapp?: boolean;
+  larSlug?: string;
+  preSelecionada?: UnidadeDoLar;
 };
 
 export type AbrirEscolha = (escolha: Escolha) => void;
@@ -13,12 +13,12 @@ export type AbrirEscolha = (escolha: Escolha) => void;
 export default function UnidadeDialog({ escolha, onClose, onConfirm }: {
   escolha: Escolha;
   onClose: () => void;
-  onConfirm: (unidade: Lar) => void;
+  onConfirm: (destino: UnidadeDoLar) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [slug, setSlug] = useState(escolha.slug ?? "");
-  const unidade = getLarBySlug(slug);
-  const numero = unidade?.unidades[0]?.whatsapp.replace(/\D/g, "");
+  const [destino, setDestino] = useState(escolha.preSelecionada);
+  const larSelecionado = getLarBySlug(escolha.larSlug);
+  const grupos = larSelecionado ? [larSelecionado] : lares;
 
   useLayoutEffect(() => {
     const element = dialog.current;
@@ -43,7 +43,7 @@ export default function UnidadeDialog({ escolha, onClose, onConfirm }: {
       event.preventDefault();
       last?.focus();
     } else if (!event.shiftKey && (document.activeElement === last ||
-      (!unidade && document.activeElement instanceof HTMLInputElement))) {
+      (!destino && document.activeElement instanceof HTMLInputElement))) {
       event.preventDefault();
       first?.focus();
     }
@@ -65,20 +65,25 @@ export default function UnidadeDialog({ escolha, onClose, onConfirm }: {
       </div>
       <fieldset>
         <legend>Com qual unidade deseja falar?</legend>
-        {lares.map((item) => (
-          <label key={item.slug}>
-            <input type="radio" name="destino" checked={slug === item.slug} onChange={() => setSlug(item.slug)} />
-            {item.nome}
-          </label>
+        {grupos.map((lar) => (
+          <div key={lar.slug} className="dialog-group"
+            role="group" aria-labelledby={`dialog-lar-${lar.slug}`}>
+            <h3 id={`dialog-lar-${lar.slug}`}>{lar.nome}</h3>
+            {lar.unidades.map((unidade) => (
+              <label key={unidade.id}>
+                <input type="radio" name="destino" checked={destino?.unidade === unidade}
+                  onChange={() => setDestino({ lar, unidade })} />
+                <span>
+                  {nomeDaUnidade(lar, unidade)}
+                  {!informado(unidade.nome) && <small>Nome oficial — {PENDENTE}</small>}
+                </span>
+              </label>
+            ))}
+          </div>
         ))}
       </fieldset>
-      {escolha.whatsapp && unidade && (numero ? (
-        <a className="btn btn-ghost" href={`https://wa.me/${numero}?text=${encodeURIComponent("Olá! Gostaria de saber mais sobre " + unidade.nome + ".")}`}>
-          Abrir WhatsApp
-        </a>
-      ) : <p role="status">O WhatsApp desta unidade ainda não está disponível. Você pode usar o formulário.</p>)}
-      <button type="button" className="btn btn-primary" disabled={!unidade}
-        onClick={() => unidade && onConfirm(unidade)}>Continuar no formulário</button>
+      <button type="button" className="btn btn-primary" disabled={!destino}
+        onClick={() => destino && onConfirm(destino)}>Continuar no formulário</button>
     </dialog>
   );
 }

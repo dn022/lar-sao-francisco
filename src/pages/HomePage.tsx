@@ -122,7 +122,7 @@ export default function HomePage({ abrirEscolha }: { abrirEscolha: AbrirEscolha 
             Assis seja, todos os dias, um verdadeiro lar.
           </p>
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-            <button type="button" className="btn btn-primary" onClick={(event) => abrirEscolha({ trigger: event.currentTarget })}>Agende uma visita <ChevronRight size={16} /></button>
+            <button type="button" aria-haspopup="dialog" className="btn btn-primary" onClick={(event) => abrirEscolha({ trigger: event.currentTarget })}>Agende uma visita <ChevronRight size={16} /></button>
             <Link to="/#estrutura" className="btn btn-ghost">Conheça a estrutura</Link>
           </div>
 
