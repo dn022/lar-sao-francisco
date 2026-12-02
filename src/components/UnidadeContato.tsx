@@ -14,7 +14,7 @@ export default function UnidadeContato({ lar, unidade }: Props) {
   const foto = unidade.fotos.find(({ src }) => informado(src));
   const telefone = unidade.telefone.replace(/[^+\d]/g, "");
   const numero = unidade.whatsapp.replace(/\D/g, "");
-  const mensagem = encodeURIComponent(`Olá! Gostaria de saber mais sobre ${lar.nome} — ${nome}.`);
+  const whatsappText = encodeURIComponent(`Olá! Gostaria de saber mais sobre ${lar.nome} — ${nome}.`);
 
   return (
     <article id={unidadeAnchor(unidade.id)} className="unit-location">
@@ -37,7 +37,7 @@ export default function UnidadeContato({ lar, unidade }: Props) {
           </a>
         )}
         {numero && (
-          <a className="btn btn-ghost" href={`https://wa.me/${numero}?text=${mensagem}`}>
+          <a className="btn btn-ghost" href={`https://wa.me/${numero}?text=${whatsappText}`}>
             <Phone size={18} /> Abrir WhatsApp
           </a>
         )}

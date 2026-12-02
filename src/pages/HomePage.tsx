@@ -230,10 +230,10 @@ export default function HomePage({ abrirEscolha }: { abrirEscolha: AbrirEscolha 
           </div>
 
           <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap", marginBottom: "3rem" }}>
-            {lares.map((u, index) => (
-              <div key={u.slug} style={{ background: "var(--cream)", border: "1px solid rgba(38,56,44,0.1)", borderRadius: 14, padding: "1rem 1.5rem", minWidth: 220 }}>
+            {lares.map((lar, index) => (
+              <div key={lar.slug} style={{ background: "var(--cream)", border: "1px solid rgba(38,56,44,0.1)", borderRadius: 14, padding: "1rem 1.5rem", minWidth: 220 }}>
                 <p style={{ fontSize: "0.7rem", color: "var(--gold)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "0.3rem" }}>{index === 0 ? "Lar principal" : `Lar ${index + 1}`}</p>
-                <p className="display" style={{ color: "var(--forest)", fontWeight: 600, fontSize: "1.05rem" }}>{informado(u.nomeCurto) ? u.nomeCurto : u.nome}</p>
+                <p className="display" style={{ color: "var(--forest)", fontWeight: 600, fontSize: "1.05rem" }}>{informado(lar.nomeCurto) ? lar.nomeCurto : lar.nome}</p>
               </div>
             ))}
           </div>

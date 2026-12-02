@@ -33,7 +33,8 @@ export default function ContactForm({ abrirEscolha }: { abrirEscolha: AbrirEscol
     <form onSubmit={handleSubmit} style={{ background: "var(--cream)", borderRadius: 20, padding: "2rem", color: "var(--ink)" }}>
       <div className="field unit-field">
         <label htmlFor="unidade">Unidade</label>
-        <input id="unidade" name="unidade" readOnly value={destino ? `${destino.lar.nome} — ${nomeUnidade}` : ""} placeholder="Escolha a unidade" />
+        <textarea id="unidade" name="unidade" rows={2} readOnly
+          value={destino ? `${destino.lar.nome} — ${nomeUnidade}` : ""} placeholder="Escolha a unidade" />
         <button className="unit-back" type="button" aria-haspopup="dialog" onClick={(event) => abrirEscolha({ trigger: event.currentTarget, preSelecionada: destino })}>
           {destino ? "Alterar unidade" : "Escolher unidade"}
         </button>

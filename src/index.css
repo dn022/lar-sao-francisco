@@ -239,9 +239,10 @@ section[id] { scroll-margin-top: 5rem; }
 }
 .unit-dialog label:has(:checked) { background: var(--sand); border-color: var(--forest); }
 .unit-dialog input { width: 1.2rem; height: 1.2rem; flex: none; accent-color: var(--forest); }
-.unit-dialog .btn { width: 100%; justify-content: center; margin-top: .5rem; }
+.unit-dialog .btn { width: 100%; text-align: center; justify-content: center; margin-top: .5rem; }
 .btn:disabled { opacity: .65; cursor: default; transform: none; }
 .unit-field { margin-bottom: 1rem; }
+.unit-field textarea { display: block; min-height: 44px; field-sizing: content; resize: none; }
 .unit-field button { font: inherit; min-height: 44px; border: 0; background: none; text-decoration: underline; cursor: pointer; }
 .btn { font-family: inherit; min-height: 44px; }
 button.mobile-nav { min-width: 44px; min-height: 44px; }
