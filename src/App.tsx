@@ -1,15 +1,23 @@
-import { useLayoutEffect } from "react";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { useLayoutEffect, useState } from "react";
+import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import UnidadePage from "./pages/UnidadePage";
 
+import UnidadeDialog, { type Escolha } from "./components/UnidadeDialog";
+
 export default function App() {
   const location = useLocation();
 
+  const navigate = useNavigate();
+  const [escolha, setEscolha] = useState<Escolha | null>(null);
+
   useLayoutEffect(() => {
     const target = document.getElementById(location.hash.slice(1));
+    if (location.hash === "#contato" && new URLSearchParams(location.search).has("unidade")) {
+      document.getElementById("unidade")?.focus({ preventScroll: true });
+    }
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [location]);
@@ -18,11 +26,18 @@ export default function App() {
     <div className="lsf-root">
       <Header key={location.key} />
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/unidades/:slug" element={<UnidadePage />} />
+        <Route path="/" element={<HomePage abrirEscolha={setEscolha} />} />
+        <Route path="/unidades/:slug" element={<UnidadePage abrirEscolha={setEscolha} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Footer />
+      {escolha && (
+        <UnidadeDialog escolha={escolha} onClose={() => setEscolha(null)}
+          onConfirm={(unidade) => {
+            setEscolha(null);
+            navigate({ pathname: "/", search: "?" + new URLSearchParams({ unidade: unidade.slug }), hash: "#contato" });
+          }} />
+      )}
     </div>
   );
 }

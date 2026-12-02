@@ -3,7 +3,9 @@ import { MapPin, Phone } from "lucide-react";
 import UnitPhoto from "../components/UnitPhoto";
 import { informado, unidades } from "../data/unidades";
 
-export default function UnidadePage() {
+import type { AbrirEscolha } from "../components/UnidadeDialog";
+
+export default function UnidadePage({ abrirEscolha }: { abrirEscolha: AbrirEscolha }) {
   const { slug } = useParams();
   const unidade = unidades.find((item) => item.slug === slug);
   if (!unidade) return <Navigate to="/" replace />;
@@ -11,7 +13,6 @@ export default function UnidadePage() {
   const fotos = unidade.fotos.filter((foto) => informado(foto.src));
   const diferenciais = unidade.diferenciais.filter(informado);
   const local = [unidade.endereco, unidade.cidade].filter(informado).join(" · ");
-  const numero = unidade.whatsapp.replace(/\D/g, "");
 
   return (
     <main className="unit-page">
@@ -19,7 +20,7 @@ export default function UnidadePage() {
         <div>
           <Link className="unit-back" to="/#unidades">Voltar para nossas unidades</Link>
           <h1>{unidade.nome}</h1>
-          <a className="btn btn-primary" href="#contato-unidade">Entrar em contato</a>
+          <button type="button" className="btn btn-primary" onClick={(event) => abrirEscolha({ trigger: event.currentTarget, slug })}>Entrar em contato</button>
         </div>
         <UnitPhoto foto={fotos[0]} nome={unidade.nome} hero />
       </header>
@@ -55,10 +56,14 @@ export default function UnidadePage() {
         {informado(unidade.horarioVisita) && <p>Horário de visita — {unidade.horarioVisita}</p>}
         {informado(unidade.telefone) && <p><a href={`tel:${unidade.telefone.replace(/[^+\d]/g, "")}`}>{unidade.telefone}</a></p>}
         {informado(unidade.email) && <p><a href={`mailto:${unidade.email}`}>{unidade.email}</a></p>}
-        {numero ? (
-          <a className="btn btn-primary" href={`https://wa.me/${numero}`}><Phone size={18} /> Conversar pelo WhatsApp</a>
-        ) : <p>O WhatsApp desta unidade ainda não está disponível.</p>}
-        <Link className="btn btn-ghost" to="/#contato">Falar com a instituição</Link>
+        <div className="unit-actions">
+          <button className="btn btn-primary" type="button" onClick={(event) => abrirEscolha({ trigger: event.currentTarget, slug })}>
+            Falar com a instituição
+          </button>
+          <button className="btn btn-ghost" type="button" onClick={(event) => abrirEscolha({ trigger: event.currentTarget, slug, whatsapp: true })}>
+            <Phone size={18} /> Consultar WhatsApp
+          </button>
+        </div>
       </section>
     </main>
   );

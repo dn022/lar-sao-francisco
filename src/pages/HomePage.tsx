@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import ContactForm from "../components/ContactForm";
+import type { AbrirEscolha } from "../components/UnidadeDialog";
 import {
   Phone, MapPin, Mail, Heart, Stethoscope, Users, Sparkles,
   Church, Car, Camera, Waves, Music, Sun, UtensilsCrossed,
@@ -103,23 +104,7 @@ function WaveDivider({ flip = false, color = "#F4EFE2" }: { flip?: boolean; colo
   );
 }
 
-export default function HomePage() {
-  const [sent, setSent] = useState<boolean>(false);
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    const nome = String(data.get("nome") ?? "");
-    const email = String(data.get("email") ?? "");
-    const telefone = String(data.get("telefone") ?? "");
-    const mensagem = String(data.get("mensagem") ?? "");
-    const body = `Nome: ${nome}%0ATelefone: ${telefone}%0AE-mail: ${email}%0A%0A${mensagem}`;
-    window.location.href = `mailto:contato@larsaofranciscodeassis.com.br?subject=Contato pelo site&body=${body}`;
-    setSent(true);
-    setTimeout(() => setSent(false), 4000);
-  };
-
+export default function HomePage({ abrirEscolha }: { abrirEscolha: AbrirEscolha }) {
   return (
     <main>
       {/* ---------------- HERO ---------------- */}
@@ -135,7 +120,7 @@ export default function HomePage() {
             Assis seja, todos os dias, um verdadeiro lar.
           </p>
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-            <Link to="/#contato" className="btn btn-primary">Agende uma visita <ChevronRight size={16} /></Link>
+            <button type="button" className="btn btn-primary" onClick={(event) => abrirEscolha({ trigger: event.currentTarget })}>Agende uma visita <ChevronRight size={16} /></button>
             <Link to="/#estrutura" className="btn btn-ghost">Conheça a estrutura</Link>
           </div>
 
@@ -347,34 +332,7 @@ export default function HomePage() {
             </a>
           </div>
 
-          <form onSubmit={handleSubmit} style={{ background: "var(--cream)", borderRadius: 20, padding: "2rem", color: "var(--ink)" }}>
-            <div className="field" style={{ marginBottom: "1rem" }}>
-              <label htmlFor="nome">Seu nome</label>
-              <input id="nome" name="nome" type="text" required placeholder="Como podemos te chamar?" />
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1rem" }} className="form-row">
-              <div className="field">
-                <label htmlFor="email">Seu e-mail</label>
-                <input id="email" name="email" type="email" required placeholder="voce@email.com" />
-              </div>
-              <div className="field">
-                <label htmlFor="telefone">Seu telefone</label>
-                <input id="telefone" name="telefone" type="tel" required placeholder="(48) 9 0000-0000" />
-              </div>
-            </div>
-            <div className="field" style={{ marginBottom: "1.4rem" }}>
-              <label htmlFor="mensagem">Sua mensagem</label>
-              <textarea id="mensagem" name="mensagem" rows={4} required placeholder="Conte um pouco sobre o que você precisa" />
-            </div>
-            <button type="submit" className="btn btn-primary" style={{ width: "100%", justifyContent: "center" }}>
-              Enviar mensagem <ChevronRight size={16} />
-            </button>
-            {sent && (
-              <p style={{ fontSize: "0.85rem", color: "var(--sage)", marginTop: "0.8rem", textAlign: "center" }}>
-                Abrindo seu aplicativo de e-mail para concluir o envio…
-              </p>
-            )}
-          </form>
+          <ContactForm abrirEscolha={abrirEscolha} />
         </div>
       </section>
 

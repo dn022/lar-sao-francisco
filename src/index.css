@@ -216,3 +216,29 @@ section[id] { scroll-margin-top: 5rem; }
 .unit-card h3 { margin: 0; font-size: 1.55rem; }
 .unit-card p { color: var(--ink-soft); }
 .unit-card .btn { margin-top: auto; }
+
+.unit-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.unit-dialog {
+  width: min(31rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem);
+  overflow: auto; padding: clamp(1.25rem, 4vw, 2rem); border: 0; border-radius: 18px;
+  color: var(--forest); background: var(--cream); box-shadow: 0 20px 65px #17261c55;
+}
+.unit-dialog::backdrop { background: rgba(20, 31, 24, .66); }
+.dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.dialog-heading h2 { font-size: 2rem; margin: 0; }
+.dialog-close {
+  min-width: 44px; min-height: 44px; display: grid; place-items: center;
+  background: transparent; color: var(--forest); border: 0; cursor: pointer;
+}
+.unit-dialog fieldset { padding: 0; margin: 1rem 0; border: 0; min-width: 0; }
+.unit-dialog legend { padding: 0; margin-bottom: .75rem; }
+.unit-dialog label {
+  display: flex; align-items: center; gap: .75rem; padding: .8rem; min-height: 48px;
+  border: 1px solid var(--sage); border-radius: 10px; cursor: pointer; margin-bottom: .5rem;
+}
+.unit-dialog label:has(:checked) { background: var(--sand); border-color: var(--forest); }
+.unit-dialog input { width: 1.2rem; height: 1.2rem; flex: none; accent-color: var(--forest); }
+.unit-dialog .btn { width: 100%; justify-content: center; margin-top: .5rem; }
+.btn:disabled { opacity: .65; cursor: default; transform: none; }
+.unit-field { margin-bottom: 1rem; }
+.unit-field button { font: inherit; min-height: 44px; border: 0; background: none; text-decoration: underline; cursor: pointer; }
