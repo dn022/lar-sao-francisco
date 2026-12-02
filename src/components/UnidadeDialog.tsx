@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { X } from "lucide-react";
-import { unidades, type Unidade } from "../data/unidades";
+import { getLarBySlug, lares, type Lar } from "../data/lares";
 
 export type Escolha = {
   trigger: HTMLButtonElement;
@@ -13,12 +13,12 @@ export type AbrirEscolha = (escolha: Escolha) => void;
 export default function UnidadeDialog({ escolha, onClose, onConfirm }: {
   escolha: Escolha;
   onClose: () => void;
-  onConfirm: (unidade: Unidade) => void;
+  onConfirm: (unidade: Lar) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [slug, setSlug] = useState(escolha.slug ?? "");
-  const unidade = unidades.find((item) => item.slug === slug);
-  const numero = unidade?.whatsapp.replace(/\D/g, "");
+  const unidade = getLarBySlug(slug);
+  const numero = unidade?.unidades[0]?.whatsapp.replace(/\D/g, "");
 
   useLayoutEffect(() => {
     const element = dialog.current;
@@ -65,7 +65,7 @@ export default function UnidadeDialog({ escolha, onClose, onConfirm }: {
       </div>
       <fieldset>
         <legend>Com qual unidade deseja falar?</legend>
-        {unidades.map((item) => (
+        {lares.map((item) => (
           <label key={item.slug}>
             <input type="radio" name="destino" checked={slug === item.slug} onChange={() => setSlug(item.slug)} />
             {item.nome}

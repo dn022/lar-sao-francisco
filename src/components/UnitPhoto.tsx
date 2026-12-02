@@ -1,5 +1,5 @@
 import { Camera } from "lucide-react";
-import { informado, type Foto } from "../data/unidades";
+import { informado, type Foto } from "../data/lares";
 
 type Props = { foto?: Foto; nome: string; hero?: boolean };
 

@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { informado, unidades } from "../data/unidades";
+import { informado, lares } from "../data/lares";
 import UnitPhoto from "./UnitPhoto";
 
 export default function UnidadesSection() {
@@ -9,12 +9,12 @@ export default function UnidadesSection() {
       <div className="units-inner">
         <h2 id="titulo-unidades">Nossas unidades</h2>
         <div className="unit-grid">
-          {unidades.map((unidade) => (
+          {lares.map((unidade) => (
             <article className="card unit-card" key={unidade.slug}>
               <UnitPhoto foto={unidade.fotos.find((foto) => informado(foto.src))} nome={unidade.nome} />
               <div>
                 <h3>{unidade.nome}</h3>
-                <p>{informado(unidade.cidade) ? unidade.cidade : "Localização a confirmar"}</p>
+                <p>{unidade.unidades.find(({ cidade }) => informado(cidade))?.cidade ?? "Localização a confirmar"}</p>
                 <Link className="btn btn-primary" to={`/unidades/${unidade.slug}`}
                   aria-label={`Conhecer unidade — ${unidade.nome}`}>
                   Conhecer unidade <ChevronRight size={16} />

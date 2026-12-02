@@ -7,7 +7,7 @@ import {
   Bed, DoorOpen, Building2, Trees, ChevronRight, Clock, LucideIcon,
 } from "lucide-react";
 
-import { informado, unidades } from "../data/unidades";
+import { informado, lares } from "../data/lares";
 import UnidadesSection from "../components/UnidadesSection";
 import { Link } from "react-router-dom";
 
@@ -126,7 +126,7 @@ export default function HomePage({ abrirEscolha }: { abrirEscolha: AbrirEscolha 
           </div>
 
           <div style={{ display: "flex", gap: "2.2rem", marginTop: "2.8rem", flexWrap: "wrap" }}>
-            {[["30", "anos de história"], [String(unidades.length), "unidades residenciais"], ["24h", "enfermagem"]].map(([n, l]) => (
+            {[["30", "anos de história"], [String(lares.length), "unidades residenciais"], ["24h", "enfermagem"]].map(([n, l]) => (
               <div key={l}>
                 <div className="display" style={{ fontSize: "1.8rem", color: "var(--forest)", fontWeight: 600 }}>{n}</div>
                 <div style={{ fontSize: "0.82rem", color: "var(--ink-soft)" }}>{l}</div>
@@ -229,7 +229,7 @@ export default function HomePage({ abrirEscolha }: { abrirEscolha: AbrirEscolha 
           </div>
 
           <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap", marginBottom: "3rem" }}>
-            {unidades.map((u, index) => (
+            {lares.map((u, index) => (
               <div key={u.slug} style={{ background: "var(--cream)", border: "1px solid rgba(38,56,44,0.1)", borderRadius: 14, padding: "1rem 1.5rem", minWidth: 220 }}>
                 <p style={{ fontSize: "0.7rem", color: "var(--gold)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "0.3rem" }}>{index === 0 ? "Unidade principal" : `Unidade ${index + 1}`}</p>
                 <p className="display" style={{ color: "var(--forest)", fontWeight: 600, fontSize: "1.05rem" }}>{informado(u.nomeCurto) ? u.nomeCurto : u.nome}</p>

@@ -1,12 +1,12 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ChevronRight } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
-import { unidades } from "../data/unidades";
+import { getLarBySlug } from "../data/lares";
 import type { AbrirEscolha } from "./UnidadeDialog";
 
 export default function ContactForm({ abrirEscolha }: { abrirEscolha: AbrirEscolha }) {
   const [params] = useSearchParams();
-  const unidade = unidades.find((item) => item.slug === params.get("unidade"));
+  const unidade = getLarBySlug(params.get("unidade"));
   const [sent, setSent] = useState(false);
 
   useEffect(() => {

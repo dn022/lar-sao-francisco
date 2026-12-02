@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import RouteHead from "./src/components/RouteHead";
-import { unidades, type Unidade } from "./src/data/unidades";
+import { lares, type Lar } from "./src/data/lares";
 
 function paginasDasUnidades(): Plugin {
   return {
@@ -15,10 +15,10 @@ function paginasDasUnidades(): Plugin {
         this.error("O build não produziu o index.html.");
       }
       const template = index.source;
-      const pagina = (unidade?: Unidade) => template.replace("<!--route-head-->", () =>
+      const pagina = (unidade?: Lar) => template.replace("<!--route-head-->", () =>
         renderToStaticMarkup(createElement(RouteHead, { unidade })));
       index.source = pagina();
-      for (const unidade of unidades) {
+      for (const unidade of lares) {
         this.emitFile({ type: "asset", fileName: `unidades/${unidade.slug}.html`, source: pagina(unidade) });
       }
     },

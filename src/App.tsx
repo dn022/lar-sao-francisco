@@ -1,7 +1,7 @@
 import { useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import RouteHead from "./components/RouteHead";
-import { unidades } from "./data/unidades";
+import { getLarBySlug } from "./data/lares";
 import { matchPath, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -14,7 +14,7 @@ export default function App() {
   const location = useLocation();
 
   const match = matchPath("/unidades/:slug", location.pathname);
-  const unidade = unidades.find((item) => item.slug === match?.params.slug);
+  const unidade = getLarBySlug(match?.params.slug);
   const navigate = useNavigate();
   const [escolha, setEscolha] = useState<Escolha | null>(null);
 
