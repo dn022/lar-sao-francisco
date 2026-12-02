@@ -5,9 +5,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import RouteHead from "./src/components/RouteHead";
 import { lares, type Lar } from "./src/data/lares";
 
-function paginasDasUnidades(): Plugin {
+function paginasDosLares(): Plugin {
   return {
-    name: "paginas-das-unidades",
+    name: "paginas-dos-lares",
     enforce: "post",
     generateBundle(_, bundle) {
       const index = bundle["index.html"];
@@ -19,12 +19,12 @@ function paginasDasUnidades(): Plugin {
         renderToStaticMarkup(createElement(RouteHead, { unidade })));
       index.source = pagina();
       for (const unidade of lares) {
-        this.emitFile({ type: "asset", fileName: `unidades/${unidade.slug}.html`, source: pagina(unidade) });
+        this.emitFile({ type: "asset", fileName: `lares/${unidade.slug}.html`, source: pagina(unidade) });
       }
     },
   };
 }
 
 export default defineConfig({
-  plugins: [react(), paginasDasUnidades()],
+  plugins: [react(), paginasDosLares()],
 });

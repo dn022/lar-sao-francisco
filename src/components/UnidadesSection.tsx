@@ -15,7 +15,7 @@ export default function UnidadesSection() {
               <div>
                 <h3>{unidade.nome}</h3>
                 <p>{unidade.unidades.find(({ cidade }) => informado(cidade))?.cidade ?? "Localização a confirmar"}</p>
-                <Link className="btn btn-primary" to={`/unidades/${unidade.slug}`}
+                <Link className="btn btn-primary" to={`/lares/${unidade.slug}`}
                   aria-label={`Conhecer unidade — ${unidade.nome}`}>
                   Conhecer unidade <ChevronRight size={16} />
                 </Link>

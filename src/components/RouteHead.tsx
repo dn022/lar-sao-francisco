@@ -10,7 +10,7 @@ export default function RouteHead({ unidade }: { unidade?: Lar }) {
   const descricao = unidade
     ? `Conheça a unidade ${unidade.nome} do centro geriátrico de ${cidade}. Consulte informações e fale com a instituição para agendar uma visita.`
     : `Conheça as unidades do ${instituicao}, centro geriátrico com 30 anos de história em ${cidade}.`;
-  const url = unidade ? `${origem}/unidades/${unidade.slug}` : origem + "/";
+  const url = unidade ? `${origem}/lares/${unidade.slug}` : origem + "/";
   const foto = unidade?.fotos.find((item) => informado(item.src));
   const imagem = foto ? new URL(foto.src, origem).href : fotoInstitucional;
   const imagemAlt = foto && unidade ? (informado(foto.alt) ? foto.alt : unidade.nome) : "Fachada do Lar São Francisco de Assis";

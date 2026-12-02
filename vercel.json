@@ -1,4 +1,5 @@
 {
   "cleanUrls": true,
+  "redirects": [{ "source": "/unidades/:slug", "destination": "/lares/:slug", "permanent": true }],
   "rewrites": [{ "source": "/(.*)", "destination": "/" }]
 }
