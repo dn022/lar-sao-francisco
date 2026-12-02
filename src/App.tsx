@@ -23,7 +23,7 @@ export default function App() {
   const location = useLocation();
 
   const match = matchPath("/lares/:slug", location.pathname);
-  const unidade = getLarBySlug(match?.params.slug);
+  const lar = getLarBySlug(match?.params.slug);
   const navigate = useNavigate();
   const [escolha, setEscolha] = useState<Escolha | null>(null);
 
@@ -54,7 +54,7 @@ export default function App() {
 
   return (
     <div className="lsf-root">
-      {createPortal(<RouteHead unidade={unidade} />, document.head)}
+      {createPortal(<RouteHead lar={lar} />, document.head)}
       <Header key={location.key} />
       <Routes>
         <Route path="/" element={<HomePage abrirEscolha={abrirEscolha} />} />

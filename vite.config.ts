@@ -15,11 +15,11 @@ function paginasDosLares(): Plugin {
         this.error("O build não produziu o index.html.");
       }
       const template = index.source;
-      const pagina = (unidade?: Lar) => template.replace("<!--route-head-->", () =>
-        renderToStaticMarkup(createElement(RouteHead, { unidade })));
+      const pagina = (lar?: Lar) => template.replace("<!--route-head-->", () =>
+        renderToStaticMarkup(createElement(RouteHead, { lar })));
       index.source = pagina();
-      for (const unidade of lares) {
-        this.emitFile({ type: "asset", fileName: `lares/${unidade.slug}.html`, source: pagina(unidade) });
+      for (const lar of lares) {
+        this.emitFile({ type: "asset", fileName: `lares/${lar.slug}.html`, source: pagina(lar) });
       }
     },
   };
