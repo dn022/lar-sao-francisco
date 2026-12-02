@@ -28,7 +28,8 @@ export default function App() {
 
   useLayoutEffect(() => {
     setEscolha(null);
-    const target = document.getElementById(location.hash.slice(1));
+    const anchor = location.pathname === "/" && location.hash === "#unidades" ? "lares" : location.hash.slice(1);
+    const target = document.getElementById(anchor);
     if (location.hash === "#contato" && new URLSearchParams(location.search).has("unidade")) {
       const field = document.getElementById("unidade");
       if (field) {

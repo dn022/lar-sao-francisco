@@ -8,7 +8,7 @@ const NAV: NavItem[] = [
   { id: "servicos", label: "Serviços" },
   { id: "estrutura", label: "Estrutura" },
   { id: "atividades", label: "Atividades" },
-  { id: "unidades", label: "Unidades" },
+  { id: "lares", label: "Lares" },
   { id: "contato", label: "Contato" },
 ];
 

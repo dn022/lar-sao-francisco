@@ -18,7 +18,7 @@ export default function LarPage({ abrirEscolha }: { abrirEscolha: AbrirEscolha }
     <main className="unit-page">
       <header className="unit-hero">
         <div>
-          <Link className="unit-back" to="/#unidades">Voltar para nossos lares</Link>
+          <Link className="unit-back" to="/#lares">Voltar para nossos lares</Link>
           <h1>{lar.nome}</h1>
           <button type="button" className="btn btn-primary" onClick={(event) => abrirEscolha({ trigger: event.currentTarget, slug })}>
             Entrar em contato

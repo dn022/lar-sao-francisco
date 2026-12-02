@@ -1,5 +1,5 @@
 import { Camera } from "lucide-react";
-import { informado, type Foto } from "../data/lares";
+import { informado, PENDENTE, type Foto } from "../data/lares";
 
 type Props = { foto?: Foto; nome: string; hero?: boolean };
 
@@ -8,7 +8,7 @@ export default function UnitPhoto({ foto, nome, hero = false }: Props) {
     return (
       <div className="unit-photo photo-pending">
         <Camera size={28} aria-hidden="true" />
-        <span>Foto ainda não disponível</span>
+        <span>Foto — {PENDENTE}</span>
       </div>
     );
   }
