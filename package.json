@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run lint && vite build",
+    "lint": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json && node scripts/lint.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

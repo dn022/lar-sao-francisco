@@ -19,7 +19,7 @@ function paginasDasUnidades(): Plugin {
         renderToStaticMarkup(createElement(RouteHead, { unidade })));
       index.source = pagina();
       for (const unidade of unidades) {
-        this.emitFile({ type: "asset", fileName: `unidades/${unidade.slug}/index.html`, source: pagina(unidade) });
+        this.emitFile({ type: "asset", fileName: `unidades/${unidade.slug}.html`, source: pagina(unidade) });
       }
     },
   };

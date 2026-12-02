@@ -19,9 +19,15 @@ export default function App() {
   const [escolha, setEscolha] = useState<Escolha | null>(null);
 
   useLayoutEffect(() => {
+    setEscolha(null);
     const target = document.getElementById(location.hash.slice(1));
     if (location.hash === "#contato" && new URLSearchParams(location.search).has("unidade")) {
-      document.getElementById("unidade")?.focus({ preventScroll: true });
+      const field = document.getElementById("unidade");
+      if (field) {
+        field.focus({ preventScroll: true });
+        field.scrollIntoView({ block: "center" });
+        return;
+      }
     }
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);

@@ -152,7 +152,7 @@ export default function HomePage({ abrirEscolha }: { abrirEscolha: AbrirEscolha 
       <section id="sobre" style={{ background: "var(--sand)", padding: "5rem 1.5rem" }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "0.9fr 1.1fr", gap: "3.5rem", alignItems: "center" }} className="sobre-grid">
           <div className="blob" style={{ aspectRatio: "1/1" }}>
-            <img src={PHOTOS.lago} alt="Lago São Francisco e Santa Clara, no jardim do Lar" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <img loading="lazy" src={PHOTOS.lago} alt="Lago São Francisco e Santa Clara, no jardim do Lar" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           </div>
           <div>
             <p className="eyebrow" style={{ marginBottom: "0.8rem" }}>Nossa história</p>
@@ -239,7 +239,7 @@ export default function HomePage({ abrirEscolha }: { abrirEscolha: AbrirEscolha 
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem", alignItems: "center" }} className="estrutura-grid">
             <div className="blob" style={{ aspectRatio: "4/5" }}>
-              <img src={PHOTOS.quarto} alt="Quarto duplo do Lar São Francisco de Assis" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <img loading="lazy" src={PHOTOS.quarto} alt="Quarto duplo do Lar São Francisco de Assis" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             </div>
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.1rem" }}>
               {STRUCTURE.map((s) => (

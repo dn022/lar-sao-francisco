@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ChevronRight } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { unidades } from "../data/unidades";
@@ -8,6 +8,12 @@ export default function ContactForm({ abrirEscolha }: { abrirEscolha: AbrirEscol
   const [params] = useSearchParams();
   const unidade = unidades.find((item) => item.slug === params.get("unidade"));
   const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    if (!sent) return;
+    const timer = window.setTimeout(() => setSent(false), 4000);
+    return () => window.clearTimeout(timer);
+  }, [sent]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -57,7 +63,7 @@ export default function ContactForm({ abrirEscolha }: { abrirEscolha: AbrirEscol
         </button>
       )}
       {sent && (
-        <p style={{ fontSize: "0.85rem", color: "var(--sage)", marginTop: "0.8rem", textAlign: "center" }}>
+        <p role="status" style={{ fontSize: "0.95rem", color: "var(--forest)", marginTop: "0.8rem", textAlign: "center" }}>
           Abrindo seu aplicativo de e-mail para concluir o envio…
         </p>
       )}

@@ -16,7 +16,7 @@
   background: var(--cream);
   scroll-behavior: smooth;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 @media (prefers-reduced-motion: reduce) {
   .lsf-root { scroll-behavior: auto; }
@@ -242,3 +242,14 @@ section[id] { scroll-margin-top: 5rem; }
 .btn:disabled { opacity: .65; cursor: default; transform: none; }
 .unit-field { margin-bottom: 1rem; }
 .unit-field button { font: inherit; min-height: 44px; border: 0; background: none; text-decoration: underline; cursor: pointer; }
+.btn { font-family: inherit; min-height: 44px; }
+button.mobile-nav { min-width: 44px; min-height: 44px; }
+nav.mobile-nav { max-height: calc(100dvh - 76px); overflow-y: auto; }
+nav.mobile-nav .nav-link { display: flex; align-items: center; min-height: 44px; }
+.unit-dialog :focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
+.contato-grid > * { min-width: 0; }
+.contato-grid a { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .field input, .field textarea { font-size: 1rem; }
+  .estrutura-grid ul { grid-template-columns: 1fr !important; }
+}

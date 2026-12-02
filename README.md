@@ -1,48 +1,19 @@
-# Lar São Francisco de Assis — site institucional
+# Lar São Francisco de Assis
 
-Site em React + TypeScript + Vite, reconstruindo o conteúdo do site atual
-(larsaofranciscodeassis.com.br) num visual atual, em página única.
+Site institucional em React, TypeScript e Vite. A home reúne a história, os serviços e as unidades da instituição. Cada unidade tem uma página em `/unidades/:slug`.
 
-## Rodar localmente
+## Rodar e verificar
 
-Pré-requisito: [Node.js](https://nodejs.org) 18 ou superior instalado.
+Com Node.js 18 ou superior, execute `npm ci` e `npm run dev`. Use `npm run lint` para verificar os tipos, código não utilizado e usos explícitos de `any`. O comando `npm run build` gera o site em `dist/`. Abra o resultado com `npm run preview`.
 
-```bash
-npm install
-npm run dev
-```
+## Cadastrar ou atualizar uma unidade
 
-Abra o endereço que aparecer no terminal (normalmente `http://localhost:5173`).
+Edite `src/data/unidades.ts`. Para adicionar uma unidade, basta incluir um objeto no array `unidades` com um slug único em letras minúsculas, separado por hífens. Os cards, o menu de escolha, a rota e os metadados usam esse cadastro.
 
-## Gerar build de produção
+Mantenha `TODO: preencher` nos campos sem informação confirmada. Em `fotos`, informe `src` e um texto alternativo que descreva a imagem. A primeira foto cadastrada aparece no card e no destaque da página. Use caminhos a partir da raiz do site ou URLs HTTPS. Para o WhatsApp, inclua o DDI e o DDD do número.
 
-```bash
-npm run build
-```
+A escolha da unidade preenche o formulário institucional e inclui o nome da unidade no e-mail. O visitante conclui o envio em seu aplicativo de e-mail. O botão de WhatsApp também permite consultar a disponibilidade desse canal para a unidade selecionada.
 
-Isso gera a pasta `dist/` com os arquivos estáticos prontos para publicar.
+## Publicar na Vercel
 
-## Publicar
-
-A forma mais simples é usar a [Vercel](https://vercel.com) ou a
-[Netlify](https://netlify.com):
-
-1. Suba esta pasta para um repositório no GitHub.
-2. Na Vercel/Netlify, clique em "New Project" e importe o repositório.
-3. Build command: `npm run build` — Output directory: `dist`.
-4. Pronto, o site fica no ar com um link (e dá pra ligar seu domínio próprio
-   depois, em "Domains").
-
-## Onde editar o conteúdo
-
-Todo o site está em `src/App.tsx`:
-
-- `NAV` — itens do menu
-- `SERVICE_GROUPS` — os serviços oferecidos, agrupados por categoria
-- `UNITS` — as 3 unidades residenciais
-- `STRUCTURE` — itens da estrutura física
-- `ACTIVITIES` — atividades realizadas com os residentes
-- `PHOTOS` — URLs das fotos usadas (troque pelas suas, se tiver fotos novas)
-
-Cores e fontes ficam nas variáveis CSS no topo do `<style>` dentro do
-`App.tsx` (`--forest`, `--sand`, `--gold`, etc.).
+O projeto usa o comando de build `npm run build` e a pasta de saída `dist`. O build gera a home e um HTML por unidade com metadados Open Graph e dados estruturados. Com `cleanUrls`, a Vercel serve cada HTML pelo slug sem extensão. O rewrite para `/` entrega o `index.html` da home nas demais rotas. O domínio canônico e a foto institucional de compartilhamento ficam em `src/data/instituicao.ts`.
