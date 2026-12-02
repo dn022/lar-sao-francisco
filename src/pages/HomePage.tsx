@@ -1,3 +1,4 @@
+import { fotoInstitucional } from "../data/instituicao";
 import ContactForm from "../components/ContactForm";
 import type { AbrirEscolha } from "../components/UnidadeDialog";
 import {
@@ -86,7 +87,7 @@ const ACTIVITIES: Activity[] = [
 ];
 
 const PHOTOS = {
-  fachada: "https://larsaofranciscodeassis.com.br/wp-content/uploads/2013/07/LAR-0181.jpg",
+  fachada: fotoInstitucional,
   lago: "https://larsaofranciscodeassis.com.br/wp-content/uploads/2013/07/LAR-022.jpg",
   quarto: "https://larsaofranciscodeassis.com.br/wp-content/uploads/2013/07/LAR-027.jpg",
 };
