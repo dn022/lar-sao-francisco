@@ -6,7 +6,7 @@ import { matchPath, Navigate, Route, Routes, useLocation, useNavigate, useParams
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
-import UnidadePage from "./pages/UnidadePage";
+import LarPage from "./pages/LarPage";
 
 import UnidadeDialog, { type Escolha } from "./components/UnidadeDialog";
 
@@ -48,7 +48,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage abrirEscolha={setEscolha} />} />
         <Route path="/unidades/:slug" element={<RedirecionarLar />} />
-        <Route path="/lares/:slug" element={<UnidadePage abrirEscolha={setEscolha} />} />
+        <Route path="/lares/:slug" element={<LarPage abrirEscolha={setEscolha} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Footer />

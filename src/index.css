@@ -253,3 +253,12 @@ nav.mobile-nav .nav-link { display: flex; align-items: center; min-height: 44px;
   .field input, .field textarea { font-size: 1rem; }
   .estrutura-grid ul { grid-template-columns: 1fr !important; }
 }
+
+.unit-location { padding: 1.25rem; scroll-margin-top: 5rem; }
+#contato-unidade > .unit-location { padding: 0; }
+.unit-location h3 { margin: .75rem 0; color: var(--forest); font-size: 1.5rem; }
+.unit-location .unit-photo { margin-bottom: 1rem; }
+.unit-address { display: grid; gap: .65rem; margin: 1rem 0 1.5rem; overflow-wrap: anywhere; }
+.unit-address dt { font-weight: 600; color: var(--forest); }
+.unit-address dd { margin: 0; color: var(--ink-soft); }
+.unit-address a { color: var(--forest); text-underline-offset: 3px; }
