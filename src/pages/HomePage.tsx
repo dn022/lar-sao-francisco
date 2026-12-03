@@ -1,4 +1,4 @@
-import { fotoInstitucional } from "../data/instituicao";
+import { fotosSaoFrancisco, localSaoFrancisco } from "../data/instituicao";
 import ContactForm from "../components/ContactForm";
 import type { AbrirEscolha } from "../components/UnidadeDialog";
 import {
@@ -86,12 +86,6 @@ const ACTIVITIES: Activity[] = [
   { icon: Music, label: "Apresentações musicais" },
 ];
 
-const PHOTOS = {
-  fachada: fotoInstitucional,
-  lago: "https://larsaofranciscodeassis.com.br/wp-content/uploads/2013/07/LAR-022.jpg",
-  quarto: "https://larsaofranciscodeassis.com.br/wp-content/uploads/2013/07/LAR-027.jpg",
-};
-
 function WaveDivider({ flip = false, color = "#F4EFE2" }: { flip?: boolean; color?: string }) {
   return (
     <div className="wave-divider" aria-hidden="true" style={{ transform: flip ? "scaleY(-1)" : "none" }}>
@@ -138,7 +132,7 @@ export default function HomePage({ abrirEscolha }: { abrirEscolha: AbrirEscolha 
 
         <div style={{ position: "relative" }} className="fade-up">
           <div className="blob" style={{ aspectRatio: "4/5", boxShadow: "0 30px 60px rgba(38,56,44,0.22)" }}>
-            <img src={PHOTOS.fachada} alt="Fachada do Lar São Francisco de Assis" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <img {...fotosSaoFrancisco.fachada} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           </div>
           <div className="seal" style={{ position: "absolute", bottom: -20, left: -20, boxShadow: "0 10px 24px rgba(38,56,44,0.18)" }}>
             <span className="display" style={{ fontSize: "1.4rem", fontWeight: 600 }}>1996</span>
@@ -153,7 +147,7 @@ export default function HomePage({ abrirEscolha }: { abrirEscolha: AbrirEscolha 
       <section id="sobre" style={{ background: "var(--sand)", padding: "5rem 1.5rem" }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "0.9fr 1.1fr", gap: "3.5rem", alignItems: "center" }} className="sobre-grid">
           <div className="blob" style={{ aspectRatio: "1/1" }}>
-            <img loading="lazy" src={PHOTOS.lago} alt="Lago São Francisco e Santa Clara, no jardim do Lar" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <img loading="lazy" {...fotosSaoFrancisco.lago} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           </div>
           <div>
             <p className="eyebrow" style={{ marginBottom: "0.8rem" }}>Nossa história</p>
@@ -240,7 +234,7 @@ export default function HomePage({ abrirEscolha }: { abrirEscolha: AbrirEscolha 
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem", alignItems: "center" }} className="estrutura-grid">
             <div className="blob" style={{ aspectRatio: "4/5" }}>
-              <img loading="lazy" src={PHOTOS.quarto} alt="Quarto duplo do Lar São Francisco de Assis" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <img loading="lazy" {...fotosSaoFrancisco.quarto} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             </div>
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.1rem" }}>
               {STRUCTURE.map((s) => (
@@ -310,8 +304,8 @@ export default function HomePage({ abrirEscolha }: { abrirEscolha: AbrirEscolha 
               <div style={{ display: "flex", gap: "0.8rem" }}>
                 <MapPin size={20} color="var(--gold-light)" style={{ flexShrink: 0, marginTop: 2 }} />
                 <span style={{ lineHeight: 1.5 }}>
-                  Rua Procópio Lohn, fundos, 1.711 — Varginha,<br />
-                  Santo Amaro da Imperatriz — SC — CEP 88140-000
+                  {localSaoFrancisco.endereco} — {localSaoFrancisco.bairro},<br />
+                  {localSaoFrancisco.cidade} — SC — CEP 88140-000
                 </span>
               </div>
               <a href="mailto:contato@larsaofranciscodeassis.com.br" style={{ display: "flex", gap: "0.8rem", color: "var(--cream)", textDecoration: "none" }}>
@@ -320,12 +314,12 @@ export default function HomePage({ abrirEscolha }: { abrirEscolha: AbrirEscolha 
               </a>
               <div style={{ display: "flex", gap: "0.8rem" }}>
                 <Clock size={20} color="var(--gold-light)" style={{ flexShrink: 0, marginTop: 2 }} />
-                <span>Visitas com agendamento prévio, todos os dias</span>
+                <span>{localSaoFrancisco.horarioVisita}</span>
               </div>
             </div>
 
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Rua+Proc%C3%B3pio+Lohn+1711+Varginha+Santo+Amaro+da+Imperatriz+SC"
+              href={localSaoFrancisco.mapsUrl}
               target="_blank" rel="noopener noreferrer"
               className="btn"
               style={{ background: "var(--gold)", color: "var(--forest)", marginTop: "2rem" }}

@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { contagemUnidades, informado, lares, PENDENTE } from "../data/lares";
+import { cidadesDoLar, contagemUnidades, informado, lares, PENDENTE } from "../data/lares";
 import UnitPhoto from "./UnitPhoto";
 
 export default function LaresSection() {
@@ -10,7 +10,7 @@ export default function LaresSection() {
         <h2 id="titulo-lares">Nossos lares</h2>
         <div className="unit-grid">
           {lares.map((lar) => {
-            const cidades = [...new Set(lar.unidades.map(({ cidade }) => cidade.trim()).filter(informado))];
+            const cidades = cidadesDoLar(lar);
             return (
               <article className="card unit-card" key={lar.slug}>
                 <UnitPhoto foto={lar.fotos.find((foto) => informado(foto.src))} nome={lar.nome} />
